@@ -1,0 +1,7 @@
+.DS_Store
+frontend/node_modules
+backend/db
+backend/past_papers
+backend/textbooks
+backend/.env
+backend/__pycache__/
