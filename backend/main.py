@@ -93,7 +93,7 @@ def sanitize_latex(text):
     if raw_dollars % 2 != 0: text += '$'
     return text
 
-def create_latex_pdf(questions, total_marks, topic, tutor_name, job_id):
+def create_latex_pdf(questions, total_marks, topic, grade, tutor_name, job_id):
     template_path = "templates/template.tex"
     if not os.path.exists(template_path):
         raise Exception(f"Template not found at {template_path}")
@@ -101,48 +101,72 @@ def create_latex_pdf(questions, total_marks, topic, tutor_name, job_id):
     with open(template_path, "r") as f:
         template_content = f.read()
 
-    questions_tex = ""
-    for i, q in enumerate(questions):
+    # Build Section B Questions (Short Answer)
+    # The new template uses \saq and \subq macros inside an enumerate environment.
+    questions_tex = "\\begin{enumerate}\n"
+    for q in questions:
         body = q.get("question_text", "")
         parts = q.get("parts", [])
         q_marks = q.get("marks", 0)
-        final_body = sanitize_latex(body)
+        
         if parts:
-            parts_tex = "\n\\begin{enumerate}[label=(\\alph*)]\n"
+            # If there are parts, the main question usually has no space (it's just a preamble)
+            questions_tex += f"\\saq{{{sanitize_latex(body)}}}{{{q_marks}}}{{0cm}}\n"
+            questions_tex += "\\begin{enumerate}[label=(\\alph*)]\n"
             for p in parts:
-                p_text = sanitize_latex(p.get("part_text", ""))
+                p_text = p.get("part_text", "")
                 p_marks = p.get("marks", 1)
-                parts_tex += f"  \\item {p_text} \\hfill \\mbox{{({p_marks})}}\n"
-            parts_tex += "\\end{enumerate}\n"
-            final_body += parts_tex
-        questions_tex += f"\\question{{{i+1}}}{{{q_marks}}}{{\n{final_body}\n}}\n"
+                # Space in cm based on marks. 2.5cm per mark is usually enough for working out.
+                space = f"{p_marks * 2.5}cm" 
+                questions_tex += f"  \\subq{{{sanitize_latex(p_text)}}}{{{p_marks}}}{{{space}}}\n"
+            questions_tex += "\\end{enumerate}\n"
+        else:
+            # If no parts, provide space for the main question
+            space = f"{q_marks * 2.5}cm"
+            questions_tex += f"\\saq{{{sanitize_latex(body)}}}{{{q_marks}}}{{{space}}}\n"
+    questions_tex += "\\end{enumerate}\n"
 
-    start_marker = "% --- QUESTIONS ---"
-    parts = template_content.split(start_marker)
-    header = parts[0] + start_marker + "\n\n"
-    header = header.replace("\\newcommand{\\coursename}{Mathematics}", f"\\newcommand{{\\coursename}}{{{tex_escape(topic)}}}")
-    header = header.replace("\\newcommand{\\tutorname}{Domenic Seto}", f"\\newcommand{{\\tutorname}}{{{tex_escape(tutor_name)}}}")
+    # Replace variables in the template
+    # Clean grade string (remove "Year " if it exists, as template adds it)
+    display_grade = grade.replace("Year", "").replace("year", "").strip()
     
-    if not tutor_name or not tutor_name.strip():
-        header = header.replace("\\tutorname{} | ", "")
-        # Remove the Tutor line in header
-        header = re.sub(r'.*Tutor: \\tutorname.*?\n', '', header)
+    content = template_content
+    content = content.replace("\\newcommand{\\subjectname}{Mathematics}", f"\\newcommand{{\\subjectname}}{{{tex_escape(topic)}}}")
+    content = content.replace("\\newcommand{\\yearlevel}{12}", f"\\newcommand{{\\yearlevel}}{{{tex_escape(display_grade)}}}")
+    content = content.replace("\\newcommand{\\totalmarks}{100 marks}", f"\\newcommand{{\\totalmarks}}{{{total_marks} marks}}")
+    
+    # Estimate time: 1.5 minutes per mark, rounded to nearest 5
+    estimated_time = max(15, round(total_marks * 1.5 / 5) * 5)
+    content = content.replace("\\newcommand{\\timeallowed}{60 minutes}", f"\\newcommand{{\\timeallowed}}{{{estimated_time} minutes}}")
 
-    header = header.replace("\\newcommand{\\todaydate}{DD/MM/YYYY}", f"\\newcommand{{\\todaydate}}{{{datetime.now().strftime('%d %b %Y')}}}")
-    header = header.replace("Total Marks: 10", f"Total Marks: {total_marks}")
-    header = header.replace("Expected Time: 15 mins", f"Expected Time: {round(0.8 * total_marks)}--{round(1.5 * total_marks)} mins")
+    # Inject Section B content
+    # Look for the Section B enumerate block (commented out in the template)
+    start_comment = "% \\begin{enumerate}"
+    end_comment = "% \\end{enumerate}"
     
-    full_tex = header + questions_tex + "\n\\end{document}"
+    if start_comment in content and end_comment in content:
+        # Simple string replacement if possible, otherwise use more complex logic
+        # To be safe and handle potential whitespace, let's find the range.
+        start_idx = content.find(start_comment)
+        end_idx = content.find(end_comment) + len(end_comment)
+        content = content[:start_idx] + questions_tex + content[end_idx:]
+    else:
+        # Fallback: if the template doesn't have the comments exactly as expected
+        content = content.replace("Show all working.", f"Show all working.\n\n{questions_tex}")
+
+    # Update Section title with total marks
+    content = content.replace("Short Answer Questions", f"Short Answer Questions ({total_marks} marks)")
+
     tex_filename = f"output_{job_id}.tex"
     with open(tex_filename, "w", encoding="utf-8") as f:
-        f.write(full_tex)
+        f.write(content)
 
     pdf_path = f"output_{job_id}.pdf"
     compilation_error = None
     try:
-        subprocess.run(["pdflatex", "-interaction=nonstopmode", tex_filename], check=True, capture_output=True)
+        # Use xelatex as required by the template's font features.
+        subprocess.run(["xelatex", "-interaction=nonstopmode", tex_filename], check=True, capture_output=True)
     except subprocess.CalledProcessError:
-        # Check if PDF was still generated despite errors
         if os.path.exists(pdf_path):
             log_filename = f"output_{job_id}.log"
             if os.path.exists(log_filename):
@@ -152,7 +176,7 @@ def create_latex_pdf(questions, total_marks, topic, tutor_name, job_id):
                     if extracted_errors:
                         compilation_error = " | ".join(extracted_errors[:2])
         else:
-            raise Exception("LaTeX compilation failed completely.")
+            raise Exception("LaTeX compilation failed completely. Ensure xelatex and required fonts are installed.")
 
     for ext in ["tex", "log", "aux"]:
         p = f"output_{job_id}.{ext}"
@@ -198,7 +222,7 @@ def run_generation_task(job_id: str, req: QuestionRequest):
             return
 
         jobs[job_id]["message"] = "Generating PDF..."
-        pdf_path, comp_err = create_latex_pdf(questions, current_marks, req.topic, req.tutor_name, job_id)
+        pdf_path, comp_err = create_latex_pdf(questions, current_marks, req.topic, req.grade, req.tutor_name, job_id)
         
         if comp_err:
             jobs[job_id]["status"] = "completed_with_errors"

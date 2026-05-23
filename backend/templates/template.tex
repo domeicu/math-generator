@@ -1,140 +1,148 @@
-\documentclass[11pt,a4paper]{article}
-
-% ==========================================
-% PACKAGES & SETUP
-% ==========================================
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{helvet} % Sans-serif font
-\renewcommand{\familydefault}{\sfdefault}
-\usepackage[margin=1.5cm]{geometry} 
-\usepackage{xcolor}
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{multicol}
 \usepackage{fancyhdr}
-\usepackage[many]{tcolorbox}
-\usepackage{amsmath}
-\usepackage{mathtools}
-\usepackage{amssymb}
-\usepackage{amsfonts}
-\usepackage{gensymb} % For \degree
-\usepackage{cancel}  % For \cancel
-\usepackage{bm}      % For \bm (bold math)
-\usepackage{siunitx} % For units and better number formatting
-\usepackage{enumitem} % Better control over lists
+\usepackage{fontspec}
+\usepackage{tcolorbox}
+\usepackage{float}
 
-% ==========================================
-% VARIABLES (Change these for each worksheet)
-% ==========================================
-\newcommand{\tutorname}{Domenic Seto}
-\newcommand{\coursename}{Mathematics}
-\newcommand{\todaydate}{DD/MM/YYYY}
+% Path to assets (fonts, logos, etc.)
+\graphicspath{{templates/assets/}}
 
-% ==========================================
-% MINIMALIST WARM TECH PALETTE
-% ==========================================
-\definecolor{accentcolor}{RGB}{241, 255, 217} % Lighter Matcha/Lime
-\definecolor{darkwarm}{RGB}{61, 43, 31}       % Espresso (Primary Text)
-\definecolor{midwarm}{RGB}{133, 106, 84}      % Mocha (Secondary/Meta Text)
-\definecolor{lightwarm}{RGB}{247, 243, 238}   % Almond (Backgrounds)
+% ===============================================================
+% VARIABLES (AI Injects Data Here)
+% ===============================================================
+\newcommand{\schoolname}{SYDNEY \\ SCHOLARS \\ MATHS}
+\newcommand{\subjectname}{Mathematics}
+\newcommand{\yearlevel}{12}
+\newcommand{\testtype}{Topic Test}
+\newcommand{\timeallowed}{60 minutes}
+\newcommand{\totalmarks}{100 marks}
+\newcommand{\logofile}{templates/assets/SydneyScholarsLogo.jpg}
 
-% ==========================================
-% HEADER & FOOTER SETUP
-% ==========================================
-\pagestyle{fancy}
-\fancyhf{}
-\renewcommand{\headrulewidth}{0pt}
-\cfoot{\color{midwarm}\small \tutorname{} | Page \thepage}
-
-% ==========================================
-% CUSTOM ENVIRONMENTS & COMMANDS
-% ==========================================
-
-% Instruction Box
-\newtcolorbox{instructionbox}{
-    enhanced,
-    colback=white,
-    colframe=accentcolor,
-    boxrule=0pt,
-    leftrule=4pt,
-    arc=2pt,
-    drop fuzzy shadow=black!5!white,
-    top=10pt,
-    bottom=10pt,
-    left=12pt,
-    right=12pt
+% ========= FONTS =========
+% Note: Requires XeLaTeX or LuaLaTeX to compile.
+\IfFileExists{templates/assets/Outfit-Regular.ttf}{
+    \setmainfont{Outfit-Regular.ttf}[
+        Path          = templates/assets/,
+        BoldFont      = Outfit-Bold.ttf,
+        ItalicFont    = Outfit-Light.ttf,
+        BoldItalicFont= Outfit-SemiBold.ttf
+    ]
+}{
+    \setmainfont{Helvetica} % Fallback for macOS
 }
 
-% Question Command
-% Usage: \question{Number}{Marks}{Question Text}
-\newcommand{\question}[3]{
-    \vspace{0.8cm}
-    \noindent
-    % Question Header
-    {\large \bfseries \color{darkwarm} Question #1}
-    \par\vspace{2pt}
-    % Matcha Underline
-    {\color{accentcolor}\hrule height 1pt}
-    \vspace{8pt}
-    \noindent
-    % Question Body
-    {\color{darkwarm}#3}
-    \par\vspace{0.2cm}
-    \hfill \mbox{(#2)}
-    \par\vspace{0.3cm}
-}
+    % ========= SPACING & LISTS =========
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{8pt}
+    \setlist[enumerate]{topsep=5pt,itemsep=10pt,leftmargin=1.2cm}
 
-% ==========================================
-% DOCUMENT START
-% ==========================================
-\begin{document}
+    % ========= HEADER =========
+    \pagestyle{fancy}
+    \fancyhf{}
+    \fancyhead[L]{\IfFileExists{\logofile}{\includegraphics[height=0.8cm]{\logofile}}{}}
+    \fancyhead[R]{Year \yearlevel\ \testtype}
+    \renewcommand{\headrulewidth}{0.4pt}
+    \fancyfoot[C]{\thepage}
+    \setlength{\headheight}{32pt}
 
-% --- SPLIT HEADER ---
-\noindent
-\begin{minipage}[b]{0.65\textwidth}
-    \begin{flushleft}
-        {\LARGE \bfseries \color{darkwarm} \MakeUppercase{Revision Worksheet}}\\[0.2cm]
-        {\large \bfseries \color{midwarm} \coursename}
-    \end{flushleft}
-\end{minipage}
-\hfill
-\begin{minipage}[b]{0.3\textwidth}
-    \begin{flushright}
-        \color{midwarm}\small
-        % --- HEADER USES VARIABLE ---
-        Tutor: \tutorname\\[0.1cm]
-        Date: \todaydate\\[0.3cm]
-        {\bfseries \color{darkwarm} Total Marks: 10}\\[0.1cm]
-        {\bfseries \color{darkwarm} Expected Time: 15 mins}
-    \end{flushright}
-\end{minipage}
+    % ===============================================================
+    % AI GENERATION MACROS
+    % ===============================================================
 
-\vspace{0.3cm}
-% Thick header divider
-{\color{accentcolor}\hrule height 2pt}
-\vspace{0.8cm}
+    % Macro 1: Short Answer Base Question (Includes working space)
+    % Usage: \saq{Question Text}{Total Marks}{Space in cm}
+    \newcommand{\saq}[3]{
+    \item #1 \hfill (#2)
+        \vspace*{#3}
+        }
 
-% --- INSTRUCTIONS ---
-\begin{instructionbox}
-    \textbf{\color{darkwarm}Instructions:} 
-    \textcolor{darkwarm}{Answer all questions in the provided space on your working paper. Ensure all steps are shown for questions marked with 3 or more marks. Calculators are permitted unless otherwise specified.}
-\end{instructionbox}
+        % Macro 2: Short Answer Sub-Question (Includes working space)
+        % Usage: \subq{Question Text}{Marks}{Space in cm}
+        \newcommand{\subq}[3]{
+        \item #1 \hfill (#2)
+            \vspace*{#3}
+            }
 
-\vspace{0.5cm}
+            \begin{document}
 
-% --- QUESTIONS ---
+            \thispagestyle{empty}
 
-\question{1}{3}{2022 HSC Exam Q12(b)}{
-    Find the exact value of the integral:
-    \[ \int_{0}^{\frac{\pi}{4}} \sec^2(x) \, dx \]
-}
+            % ===============================================================
+            % COVER PAGE
+            % ===============================================================
 
-\question{2}{5}{2021 Trial Paper - Sydney Boys High}{
-    A particle moves in a straight line such that its velocity $v$ at time $t$ is given by $v = 3t^2 - 4t + 1$. 
-    Given that the particle starts 2 metres to the right of the origin, find its displacement at $t = 3$ seconds.
-}
+            \noindent
+            \begin{minipage}[c]{0.22\textwidth}
+                \centering
+                \IfFileExists{\logofile}{\includegraphics[width=0.85\linewidth]{\logofile}}{}
+            \end{minipage}%
+            \begin{minipage}[c]{0.05\textwidth}
+                \centering
+                \vrule width 1.5pt height 3.5cm
+            \end{minipage}%
+            \begin{minipage}[c]{0.7\textwidth}
+                \fontsize{28}{32}\selectfont \textbf{\schoolname}
+            \end{minipage}
 
-\question{3}{2}{Original Resource}{
-    Differentiate the following with respect to $x$:
-    \[ y = e^{3x} \sin(x) \]
-}
+            \vspace*{1.5cm}
 
-\end{document}
+            \hspace{0.5cm}
+            \begin{minipage}[c]{0.5\textwidth}
+                \large \textbf{Year \yearlevel \\ \testtype}
+            \end{minipage}
+
+            \vspace*{1.5cm}
+
+            \noindent
+            {\fontsize{35}{40}\selectfont \textbf{\subjectname}}
+
+            \vspace*{3cm}
+
+            \noindent
+            \begin{minipage}[t]{0.6\textwidth}
+                \textbf{\large General Instructions}
+                \begin{itemize}[leftmargin=0.5cm, label=$\bullet$, itemsep=4pt]
+                    \item Attempt all questions.
+                    \item Write using black or blue pen.
+                    \item Marks may be deducted for careless or badly arranged work. This can include insufficient working out.
+                \end{itemize}
+            \end{minipage}%
+            \hfill
+            \begin{minipage}[t]{0.35\textwidth}
+                \textbf{\large Time Allowed:} \timeallowed
+
+                \textbf{\large Total Marks:} \totalmarks
+            \end{minipage}
+
+            \vspace*{3cm}
+
+            \vfill
+
+            \noindent
+            \textbf{\large Name:} \makebox[10cm]{\hrulefill}
+
+            \newpage
+
+            % ===============================================================
+            % SHORT ANSWER SECTION
+            % ===============================================================
+
+            \section*{Short Answer Questions}
+
+            Show all working.
+
+            % \begin{enumerate}
+            % \end{enumerate}
+
+            \vfill
+
+            \begin{center}
+                \textbf{--- End of Test ---}
+            \end{center}
+
+        \end{document}
