@@ -11,7 +11,7 @@
 {@render children()}
 
 <footer class="footnote">
-	<p>© 2026 <a href="https://dome.icu" target="_blank" rel="noopener noreferrer">Dom Seto</a></p>
+	<p>© 2026 <a href="https://sydneyscholarstutoring.com" target="_blank" rel="noopener noreferrer">Sydney Scholars</a></p>
 </footer>
 
 <style>

@@ -2,7 +2,7 @@
     import { onMount } from 'svelte';
     import { slide } from 'svelte/transition';
 
-    let grade = $state('Year 11');
+    let grade = $state('Year 12');
     let tutorName = $state('');
     let topic = $state('');
     let difficulty = $state('Medium');
@@ -145,7 +145,7 @@
             <div class="panel-spacer {!(loading || hasGenerated) ? 'active' : ''}"></div>
             <header class="page-header">
                 <div class="header-main">
-                    <h1>> Dudley</h1>
+                    <h1>> Luma</h1>
                     <button class="options-text-toggle" onclick={() => showOptions = !showOptions} aria-expanded={showOptions}>
                         Options
                         <svg class="chevron-small {showOptions ? 'rotate' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -179,7 +179,6 @@
                                 <option value="Easy">Easy</option>
                                 <option value="Medium">Medium</option>
                                 <option value="Hard">Hard</option>
-                                <option value="Trial Level">Trial</option>
                             </select>
                         </div>
                         <div class="divider"></div>
