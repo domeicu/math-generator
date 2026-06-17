@@ -147,7 +147,7 @@
             <div class="panel-spacer active"></div>
             <header class="page-header">
                 <div class="header-main">
-                    <h1>> Luma</h1>
+                    <h1>luma</h1>
                     <button class="options-text-toggle" onclick={() => showOptions = !showOptions} aria-expanded={showOptions}>
                         Options
                         <svg class="chevron-small {showOptions ? 'rotate' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -277,6 +277,7 @@
     .fade-in { opacity: 1; transform: translateY(0); }
 
     .page-header { margin-bottom: 1rem; width: 100%; max-width: 650px; }
+    .page-header h1 { color: var(--text-tertiary); font-weight: 500; }
     .header-main { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; width: 100%; }
 
     .options-text-toggle {
