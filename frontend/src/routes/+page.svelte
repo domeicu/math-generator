@@ -1,6 +1,10 @@
 <script lang="ts">
     import { onMount } from 'svelte';
     import { slide } from 'svelte/transition';
+    import { env } from '$env/dynamic/public';
+
+    const API_URL = env.PUBLIC_API_URL || 'http://localhost:8000';
+
 
     let grade = $state('Year 12');
     let title = $state('');
@@ -41,7 +45,7 @@
         const finalTitle = title.trim() === '' ? 'Practice Exam' : title;
 
         try {
-            const response = await fetch('http://localhost:8000/api/generate', {
+            const response = await fetch(`${API_URL}/api/generate`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ grade, title: finalTitle, topic, difficulty, marks, tutor_name: "" })
@@ -70,7 +74,7 @@
     async function handleCancel() {
         if (!currentJobId) return;
         try {
-            await fetch(`http://localhost:8000/api/cancel/${currentJobId}`, { method: 'POST' });
+            await fetch(`${API_URL}/api/cancel/${currentJobId}`, { method: 'POST' });
             loading = false;
             statusMessage = 'Cancelled.';
         } catch (err) {
@@ -89,7 +93,7 @@
                 return;
             }
             try {
-                const response = await fetch(`http://localhost:8000/api/status/${jobId}`);
+                const response = await fetch(`${API_URL}/api/status/${jobId}`);
                 if (!response.ok) return;
                 
                 const data = await response.json();
@@ -115,7 +119,7 @@
 
     async function downloadPdf(jobId: string) {
         try {
-            const response = await fetch(`http://localhost:8000/api/download/${jobId}`);
+            const response = await fetch(`${API_URL}/api/download/${jobId}`);
             if (!response.ok) throw new Error('Failed to download PDF');
             
             const blob = await response.blob();
