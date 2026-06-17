@@ -28,6 +28,7 @@ jobs: Dict[str, dict] = {}
 
 class QuestionRequest(BaseModel):
     grade: str
+    title: str
     topic: str
     difficulty: str
     marks: int
@@ -93,7 +94,7 @@ def sanitize_latex(text):
     if raw_dollars % 2 != 0: text += '$'
     return text
 
-def create_latex_pdf(questions, total_marks, topic, tutor_name, job_id):
+def create_latex_pdf(questions, total_marks, title, tutor_name, job_id):
     template_path = "templates/template.tex"
     if not os.path.exists(template_path):
         raise Exception(f"Template not found at {template_path}")
@@ -120,7 +121,7 @@ def create_latex_pdf(questions, total_marks, topic, tutor_name, job_id):
     start_marker = "% --- QUESTIONS ---"
     parts = template_content.split(start_marker)
     header = parts[0] + start_marker + "\n\n"
-    header = header.replace("\\newcommand{\\coursename}{Mathematics}", f"\\newcommand{{\\coursename}}{{{tex_escape(topic)}}}")
+    header = header.replace("\\newcommand{\\coursename}{Mathematics}", f"\\newcommand{{\\coursename}}{{{tex_escape(title)}}}")
     header = header.replace("\\newcommand{\\tutorname}{Domenic Seto}", f"\\newcommand{{\\tutorname}}{{{tex_escape(tutor_name)}}}")
     
     if not tutor_name or not tutor_name.strip():
@@ -198,7 +199,7 @@ def run_generation_task(job_id: str, req: QuestionRequest):
             return
 
         jobs[job_id]["message"] = "Generating PDF..."
-        pdf_path, comp_err = create_latex_pdf(questions, current_marks, req.topic, req.tutor_name, job_id)
+        pdf_path, comp_err = create_latex_pdf(questions, current_marks, req.title, req.tutor_name, job_id)
         
         if comp_err:
             jobs[job_id]["status"] = "completed_with_errors"
@@ -208,7 +209,7 @@ def run_generation_task(job_id: str, req: QuestionRequest):
         
         jobs[job_id]["progress"] = 1.0
         jobs[job_id]["pdf_path"] = pdf_path
-        jobs[job_id]["filename"] = f"revision_{req.topic.lower().replace(' ', '_')[:20]}.pdf"
+        jobs[job_id]["filename"] = f"revision_{req.title.lower().replace(' ', '_')[:20]}.pdf"
         
     except Exception as e:
         print(f"Task error: {e}")
