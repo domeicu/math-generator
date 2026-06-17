@@ -303,18 +303,18 @@
     .options-dropdown { margin-bottom: 1rem; overflow: hidden; width: 100%; max-width: 650px; }
 
     .bubble { 
-        background: transparent; 
+        background: var(--bg-primary); 
         border: 1px solid var(--color-accent3); 
         margin-bottom: 1rem; 
         border-radius: 1em; 
-        box-shadow: 0 4px 20px rgba(0,0,0,0.2); 
+        box-shadow: 0 4px 20px rgba(47, 43, 39, 0.05); 
         box-sizing: border-box; 
         width: 100%; 
         max-width: 650px; 
         transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .bubble:hover { border-color: var(--color-accent2); }
-    .bubble:focus-within { border-color: var(--color-accent); box-shadow: 0 0 15px rgba(223, 255, 144, 0.1); }
+    .bubble:focus-within { border-color: var(--color-accent); box-shadow: 0 4px 20px rgba(47, 43, 39, 0.08); }
     
     .options-bar { 
         display: flex; 
@@ -335,7 +335,7 @@
     .title-field { flex: 1; }
     .marks-field { width: 90px; }
     
-    label { font-size: 13px; font-weight: 600; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
+    label { font-size: 13px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; opacity: 0.8; }
     input, select, textarea { width: 100%; padding: 4px 0; font-size: 18px; background: transparent; border: none; color: var(--color-accent2); font-family: inherit; }
     input:focus, select:focus, textarea:focus { outline: none; }
     textarea { resize: none; font-size: 18px; padding-top: 12px; }
@@ -343,7 +343,7 @@
 
     .send-btn { position: absolute; bottom: 1.5rem; right: 1.5rem; width: 56px; height: 56px; border-radius: 50%; background: var(--color-accent); border: none; color: var(--color-bg-dark); cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; }
     .send-btn:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.1); }
-    .send-btn:disabled { background: var(--color-accent3); color: var(--color-accent2); }
+    .send-btn:disabled { background: var(--color-accent3); color: var(--color-accent2); opacity: 0.5; }
     .send-btn svg { width: 22px; height: 22px; }
 
     .pdf-frame { flex: 1; border: none; background: white; width: 100%; height: 100%; }
@@ -354,15 +354,15 @@
     .progress-bar-container { width: 100%; height: 6px; background: var(--color-accent3); border-radius: var(--radius-full); overflow: hidden; }
     .progress-bar { height: 100%; background: var(--color-accent); transition: width 0.4s; }
     
-    .cancel-btn-small { background: transparent; border: 1px solid var(--color-accent3); color: var(--text-tertiary); padding: 6px 14px; border-radius: var(--radius-full); cursor: pointer; font-size: 14px; transition: all 0.2s; }
+    .cancel-btn-small { background: transparent; border: 1px solid var(--color-accent3); color: var(--text-secondary); padding: 6px 14px; border-radius: var(--radius-full); cursor: pointer; font-size: 14px; transition: all 0.2s; }
     .cancel-btn-small:hover { border-color: var(--accent-danger); color: var(--accent-danger); }
 
     .download-link { color: var(--color-accent); text-decoration: none; font-weight: 500; font-size: 18px; border-bottom: 1px solid transparent; transition: border 0.2s; }
     .download-link:hover { border-color: var(--color-accent); }
     .action-btn { background: transparent; border: 1px solid var(--color-accent3); color: var(--text-primary); padding: 8px 16px; border-radius: var(--radius-full); cursor: pointer; font-size: 15px; transition: all 0.2s; font-family: inherit; }
-    .action-btn:hover { border-color: var(--color-accent); background: rgba(223, 255, 144, 0.05); }
+    .action-btn:hover { border-color: var(--color-accent); background: rgba(0, 0, 0, 0.05); }
 
-    .error-bubble h3 { margin: 0 0 0.5rem 0; font-weight: 600; color: var(--text-primary); }
+    .error-bubble h3 { margin: 0 0 0.5rem 0; font-weight: 600; color: var(--accent-danger); }
     .error-bubble p { margin: 0; font-size: 18px; color: var(--text-secondary); }
 
     .modal-overlay {
@@ -371,8 +371,8 @@
         left: 0;
         width: 100vw;
         height: 100vh;
-        background: rgba(9, 7, 19, 0.85);
-        backdrop-filter: blur(8px);
+        background: rgba(248, 245, 237, 0.85);
+        backdrop-filter: blur(12px);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -385,12 +385,12 @@
         width: 100%;
         max-width: 1200px;
         height: 100%;
-        background: #12101c;
+        background: var(--bg-primary);
         border: 1px solid var(--color-accent3);
-        border-radius: 1em;
+        border-radius: var(--radius-lg);
         position: relative;
         overflow: hidden;
-        box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        box-shadow: 0 20px 50px rgba(47, 43, 39, 0.12);
     }
 
     .modal-close-btn {
@@ -402,7 +402,7 @@
         border-radius: 50%;
         background: var(--color-accent3);
         border: none;
-        color: var(--color-accent2);
+        color: var(--color-bg-light);
         cursor: pointer;
         display: flex;
         align-items: center;
@@ -410,8 +410,8 @@
         transition: all 0.2s;
         z-index: 2001;
     }
-    .modal-close-btn:hover { background: var(--color-accent2); color: var(--color-bg-dark); transform: rotate(90deg); }
+    .modal-close-btn:hover { background: var(--color-accent); color: var(--color-bg-dark); transform: rotate(90deg); }
 
-    .spinner { width: 24px; height: 24px; border: 2px solid rgba(255,255,255,0.1); border-radius: 50%; border-top-color: var(--color-accent); animation: spin 0.8s linear infinite; }
+    .spinner { width: 24px; height: 24px; border: 2px solid rgba(0,0,0,0.1); border-radius: 50%; border-top-color: var(--color-accent); animation: spin 0.8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 </style>

@@ -117,13 +117,13 @@ def create_latex_pdf(questions, total_marks, title, grade, tutor_name, job_id):
             for p in parts:
                 p_text = p.get("part_text", "")
                 p_marks = p.get("marks", 1)
-                # Space in cm based on marks. 2.5cm per mark is usually enough for working out.
-                space = f"{p_marks * 2.5}cm" 
+                # Space in cm based on marks. 1.5cm per mark is usually enough for working out.
+                space = f"{p_marks * 1.5}cm" 
                 questions_tex += f"  \\subq{{{sanitize_latex(p_text)}}}{{{p_marks}}}{{{space}}}\n"
             questions_tex += "\\end{enumerate}\n"
         else:
             # If no parts, provide space for the main question
-            space = f"{q_marks * 2.5}cm"
+            space = f"{q_marks * 1.5}cm"
             questions_tex += f"\\saq{{{sanitize_latex(body)}}}{{{q_marks}}}{{{space}}}\n"
     questions_tex += "\\end{enumerate}\n"
 
