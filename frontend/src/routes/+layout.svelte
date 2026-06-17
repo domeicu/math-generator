@@ -1,5 +1,6 @@
 <script lang="ts">
 	import favicon from '$lib/assets/favicon.svg';
+	import '../styles.css';
 
 	let { children } = $props();
 </script>
@@ -16,33 +17,25 @@
 
 <style>
 	:global(:root) {
-		--bg-primary: #1a1a18;
-		--bg-secondary: #242421;
-		--bg-tertiary: #111110;
-		--text-primary: #ececec;
-		--text-secondary: #a1a19a;
-		--text-tertiary: #6b6b64;
-		--border-tertiary: rgba(255, 255, 255, 0.08);
-		--border-secondary: rgba(255, 255, 255, 0.15);
-		--accent-info: #f1ffd9;
+		--bg-primary: #12101c;
+		--bg-secondary: var(--color-accent3);
+		--bg-tertiary: var(--color-bg-dark);
+		--text-primary: var(--color-accent);
+		--text-secondary: var(--color-accent2);
+		--text-tertiary: var(--color-accent3);
+		--border-tertiary: rgba(223, 255, 144, 0.08);
+		--border-secondary: rgba(223, 255, 144, 0.15);
+		--accent-info: var(--color-accent);
 		--accent-danger: #ef4444;
 		--radius-lg: 28px;
 		--radius-full: 9999px;
 	}
 
-	:global(body) {
-		font-family: 'Ibarra Real Nova', serif;
-		background-color: var(--bg-tertiary);
-		color: var(--text-primary);
-		margin: 0;
-		padding: 0;
-		overflow: hidden;
-	}
-
 	.footnote {
 		position: fixed;
 		bottom: 1.5rem;
-		left: 2rem;
+		width: 100%;
+		text-align: center;
 		font-family: inherit;
 		font-size: 0.75rem;
 		color: var(--text-tertiary);

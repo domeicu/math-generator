@@ -28,6 +28,7 @@ jobs: Dict[str, dict] = {}
 
 class QuestionRequest(BaseModel):
     grade: str
+    title: str
     topic: str
     difficulty: str
     marks: int
@@ -93,7 +94,7 @@ def sanitize_latex(text):
     if raw_dollars % 2 != 0: text += '$'
     return text
 
-def create_latex_pdf(questions, total_marks, topic, grade, tutor_name, job_id):
+def create_latex_pdf(questions, total_marks, title, grade, tutor_name, job_id):
     template_path = "templates/template.tex"
     if not os.path.exists(template_path):
         raise Exception(f"Template not found at {template_path}")
@@ -131,7 +132,7 @@ def create_latex_pdf(questions, total_marks, topic, grade, tutor_name, job_id):
     display_grade = grade.replace("Year", "").replace("year", "").strip()
     
     content = template_content
-    content = content.replace("\\newcommand{\\subjectname}{Mathematics}", f"\\newcommand{{\\subjectname}}{{{tex_escape(topic)}}}")
+    content = content.replace("\\newcommand{\\subjectname}{Mathematics}", f"\\newcommand{{\\subjectname}}{{{tex_escape(title)}}}")
     content = content.replace("\\newcommand{\\yearlevel}{12}", f"\\newcommand{{\\yearlevel}}{{{tex_escape(display_grade)}}}")
     content = content.replace("\\newcommand{\\totalmarks}{100 marks}", f"\\newcommand{{\\totalmarks}}{{{total_marks} marks}}")
     
@@ -222,7 +223,7 @@ def run_generation_task(job_id: str, req: QuestionRequest):
             return
 
         jobs[job_id]["message"] = "Generating PDF..."
-        pdf_path, comp_err = create_latex_pdf(questions, current_marks, req.topic, req.grade, req.tutor_name, job_id)
+        pdf_path, comp_err = create_latex_pdf(questions, current_marks, req.title, req.grade, req.tutor_name, job_id)
         
         if comp_err:
             jobs[job_id]["status"] = "completed_with_errors"
@@ -232,7 +233,7 @@ def run_generation_task(job_id: str, req: QuestionRequest):
         
         jobs[job_id]["progress"] = 1.0
         jobs[job_id]["pdf_path"] = pdf_path
-        jobs[job_id]["filename"] = f"revision_{req.topic.lower().replace(' ', '_')[:20]}.pdf"
+        jobs[job_id]["filename"] = f"revision_{req.title.lower().replace(' ', '_')[:20]}.pdf"
         
     except Exception as e:
         print(f"Task error: {e}")
