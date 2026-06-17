@@ -17,17 +17,17 @@
 
 <style>
 	:global(:root) {
-		--bg-primary: #12101c;
-		--bg-secondary: var(--color-accent3);
+		--bg-primary: var(--color-bg-light); /* White */
+		--bg-secondary: var(--color-bg-dark); /* Warm beige */
 		--bg-tertiary: var(--color-bg-dark);
-		--text-primary: var(--color-accent);
-		--text-secondary: var(--color-accent2);
-		--text-tertiary: var(--color-accent3);
-		--border-tertiary: rgba(223, 255, 144, 0.08);
-		--border-secondary: rgba(223, 255, 144, 0.15);
+		--text-primary: var(--color-accent); /* Off-black */
+		--text-secondary: var(--color-accent2); /* Charcoal */
+		--text-tertiary: var(--color-accent3); /* Warm gray */
+		--border-tertiary: rgba(0, 0, 0, 0.08);
+		--border-secondary: rgba(0, 0, 0, 0.15);
 		--accent-info: var(--color-accent);
-		--accent-danger: #ef4444;
-		--radius-lg: 28px;
+		--accent-danger: #c0392b;
+		--radius-lg: 12px;
 		--radius-full: 9999px;
 	}
 
