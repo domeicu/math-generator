@@ -5,3 +5,4 @@ backend/past_papers
 backend/textbooks
 backend/.env
 backend/__pycache__/
+backend/db.zip
