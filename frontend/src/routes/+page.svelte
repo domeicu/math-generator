@@ -278,7 +278,7 @@
 
     .page-header { margin-bottom: 1rem; width: 100%; max-width: 650px; }
     .page-header h1 { color: var(--text-tertiary); font-weight: 500; }
-    .header-main { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; width: 100%; }
+    .header-main { display: flex; align-items: baseline; justify-content: center; gap: 1.5rem; width: 100%; }
 
     .options-text-toggle {
         background: transparent;
